@@ -474,7 +474,82 @@ fit.</p>
 <span id="cb5-31"><a href="#cb5-31" tabindex="-1"></a><span class="co">#&gt; 5               1                1                    1                   1</span></span>
 <span id="cb5-32"><a href="#cb5-32" tabindex="-1"></a><span class="co">#&gt; 6               1                1                    1                   1</span></span>
 <span id="cb5-33"><a href="#cb5-33" tabindex="-1"></a><span class="co">#&gt; 7               1                1                    0                   1</span></span>
-<span id="cb5-34"><a href="#cb5-34" tabindex="-1"></a><span class="co">#&gt; 8               1                1                    1                   1</span></span></code></pre></div>
+<span id="cb5-34"><a href="#cb5-34" tabindex="-1"></a><span class="co">#&gt; 8               1                1                    1                   1</span></span>
+<span id="cb5-35"><a href="#cb5-35" tabindex="-1"></a><span class="co">#&gt;   latitude longitude             capital capital_latitude capital_longitude</span></span>
+<span id="cb5-36"><a href="#cb5-36" tabindex="-1"></a><span class="co">#&gt; 1  17.3522  -61.7906        Saint John&#39;s          17.1180          -61.8500</span></span>
+<span id="cb5-37"><a href="#cb5-37" tabindex="-1"></a><span class="co">#&gt; 2  26.4018  -77.1467              Nassau          25.0834          -77.3500</span></span>
+<span id="cb5-38"><a href="#cb5-38" tabindex="-1"></a><span class="co">#&gt; 3  13.1637  -59.5690          Bridgetown          13.1020          -59.6165</span></span>
+<span id="cb5-39"><a href="#cb5-39" tabindex="-1"></a><span class="co">#&gt; 4   4.4483  114.5519 Bandar Seri Begawan           4.8833          114.9333</span></span>
+<span id="cb5-40"><a href="#cb5-40" tabindex="-1"></a><span class="co">#&gt; 5  15.0748  -23.6394               Praia          14.9167          -23.5167</span></span>
+<span id="cb5-41"><a href="#cb5-41" tabindex="-1"></a><span class="co">#&gt; 6 -11.7277   43.3181              Moroni         -11.7042           43.2402</span></span>
+<span id="cb5-42"><a href="#cb5-42" tabindex="-1"></a><span class="co">#&gt; 7  34.9133   33.0842             Nicosia          35.1667           33.3666</span></span>
+<span id="cb5-43"><a href="#cb5-43" tabindex="-1"></a><span class="co">#&gt; 8  15.4588  -61.3450              Roseau          15.3010          -61.3870</span></span></code></pre></div>
+</div>
+<div id="coordinates" class="section level2">
+<h2>Coordinates</h2>
+<p>Each territory carries two kinds of location, both in WGS84 decimal
+degrees: a representative point on the main landmass
+(<code>latitude</code>, <code>longitude</code>) and the capital city
+(<code>capital</code>, <code>capital_latitude</code>,
+<code>capital_longitude</code>). <code>island_coords()</code> returns
+them for a vector of names or codes, in input order.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a><span class="fu">island_coords</span>(<span class="fu">c</span>(<span class="st">&quot;Aruba&quot;</span>, <span class="st">&quot;Curacao&quot;</span>, <span class="st">&quot;Bonaire&quot;</span>, <span class="st">&quot;Sint Maarten&quot;</span>))</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a><span class="co">#&gt;          label iso_code latitude longitude</span></span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; 1        Aruba       AW  12.5174  -69.9728</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; 2      Curaçao       CW  12.1450  -68.9206</span></span>
+<span id="cb6-5"><a href="#cb6-5" tabindex="-1"></a><span class="co">#&gt; 3      Bonaire    BQ-BO  12.1830  -68.2500</span></span>
+<span id="cb6-6"><a href="#cb6-6" tabindex="-1"></a><span class="co">#&gt; 4 Sint Maarten       SX  18.0409  -63.0701</span></span></code></pre></div>
+<p>The two semantics differ for dispersed territories. For French
+Polynesia the landmass point sits near Tahiti while the capital is
+Papeete; for the United States the landmass point is in the continental
+interior, far from Washington.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a><span class="fu">island_coords</span>(<span class="fu">c</span>(<span class="st">&quot;PF&quot;</span>, <span class="st">&quot;US&quot;</span>))</span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a><span class="co">#&gt;              label iso_code latitude longitude</span></span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; 1 French Polynesia       PF -17.6281 -149.4616</span></span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; 2    United States       US  39.5385  -97.4826</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="fu">island_coords</span>(<span class="fu">c</span>(<span class="st">&quot;PF&quot;</span>, <span class="st">&quot;US&quot;</span>), <span class="at">which =</span> <span class="st">&quot;capital&quot;</span>)</span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt;              label iso_code          capital latitude longitude</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt; 1 French Polynesia       PF          Papeete -17.5334 -149.5667</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt; 2    United States       US Washington, D.C.  38.9015  -77.0114</span></span></code></pre></div>
+</div>
+<div id="distance-and-isolation" class="section level2">
+<h2>Distance and isolation</h2>
+<p><code>island_distance()</code> turns the coordinates into
+great-circle (haversine) distances. Given a single set it returns a
+symmetric matrix, which exposes the spread of the Dutch Caribbean, from
+the ABC islands off Venezuela to the SSS islands some 900 km to the
+northeast.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">island_distance</span>(<span class="fu">c</span>(<span class="st">&quot;AW&quot;</span>, <span class="st">&quot;CW&quot;</span>, <span class="st">&quot;BQ-BO&quot;</span>, <span class="st">&quot;SX&quot;</span>, <span class="st">&quot;BQ-SA&quot;</span>, <span class="st">&quot;BQ-SE&quot;</span>)))</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="co">#&gt;        AW  CW BQ-BO  SX BQ-SA BQ-SE</span></span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; AW      0 122   191 962   920   933</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; CW    122   0    73 908   863   873</span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt; BQ-BO 191  73     0 856   811   818</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; SX    962 908   856   0    49    62</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; BQ-SA 920 863   811  49     0    32</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; BQ-SE 933 873   818  62    32     0</span></span></code></pre></div>
+<p>Pass a second argument for distances from one or more origins to a
+set of destinations. The shorter side is recycled, so a single origin
+against many destinations gives the distance to each.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a><span class="fu">island_distance</span>(<span class="st">&quot;Aruba&quot;</span>, <span class="fu">c</span>(<span class="st">&quot;Curacao&quot;</span>, <span class="st">&quot;Bonaire&quot;</span>, <span class="st">&quot;Sint Maarten&quot;</span>))</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="co">#&gt;       CW    BQ-BO       SX </span></span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; 121.5695 190.7913 961.7026</span></span></code></pre></div>
+<p><code>which = &quot;capital&quot;</code> measures between capital cities
+instead of landmass points, and <code>unit</code> switches between
+kilometres, statute miles, and nautical miles.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a><span class="fu">island_distance</span>(<span class="st">&quot;AW&quot;</span>, <span class="st">&quot;CW&quot;</span>, <span class="at">which =</span> <span class="st">&quot;capital&quot;</span>, <span class="at">unit =</span> <span class="st">&quot;nmi&quot;</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="co">#&gt;       CW </span></span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">#&gt; 71.96274</span></span></code></pre></div>
+<p>Because both helpers keep input order and fill unresolved rows with
+<code>NA</code>, they slot directly into a pipeline: resolve a column of
+names, attach coordinates or distances, then rank by isolation or hand
+the points to a mapping package. A quick isolation measure is each
+island’s nearest neighbour, the smallest off-diagonal distance in its
+row.</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" tabindex="-1"></a>abc <span class="ot">&lt;-</span> <span class="fu">island_distance</span>(<span class="fu">c</span>(<span class="st">&quot;AW&quot;</span>, <span class="st">&quot;CW&quot;</span>, <span class="st">&quot;BQ-BO&quot;</span>))</span>
+<span id="cb11-2"><a href="#cb11-2" tabindex="-1"></a><span class="fu">diag</span>(abc) <span class="ot">&lt;-</span> <span class="cn">NA</span></span>
+<span id="cb11-3"><a href="#cb11-3" tabindex="-1"></a><span class="fu">apply</span>(abc, <span class="dv">1</span>, min, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)  <span class="co"># km to nearest of the other two</span></span>
+<span id="cb11-4"><a href="#cb11-4" tabindex="-1"></a><span class="co">#&gt;        AW        CW     BQ-BO </span></span>
+<span id="cb11-5"><a href="#cb11-5" tabindex="-1"></a><span class="co">#&gt; 121.56948  73.01551  73.01551</span></span></code></pre></div>
 </div>
 <div id="source-and-citation" class="section level2">
 <h2>Source and citation</h2>

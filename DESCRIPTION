@@ -1,7 +1,7 @@
 Package: islandcodes
 Title: Reference Data and Helpers for Small Island States and
         Territories
-Version: 0.1.1
+Version: 0.2.0
 Authors@R: c(
     person("Rendell", "de Kort",
            email = "rendell.dekort@ua.aw",
@@ -35,11 +35,11 @@ URL: https://github.com/University-of-Aruba/islandcodes,
 BugReports: https://github.com/University-of-Aruba/islandcodes/issues
 VignetteBuilder: knitr
 NeedsCompilation: no
-Packaged: 2026-05-11 09:31:26 UTC; Rendell CE
+Packaged: 2026-07-06 13:36:42 UTC; Rendell CE
 Author: Rendell de Kort [aut, cre] (ORCID:
     <https://orcid.org/0009-0006-5402-0500>),
   University of Aruba [cph, fnd] (Digital Competence Dutch Caribbean
     (DCDC) Network)
 Maintainer: Rendell de Kort <rendell.dekort@ua.aw>
 Repository: CRAN
-Date/Publication: 2026-05-15 20:30:14 UTC
+Date/Publication: 2026-07-06 14:20:13 UTC

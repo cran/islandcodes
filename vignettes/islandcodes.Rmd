@@ -78,6 +78,49 @@ head(small_islands(criteria = c(small = TRUE, island = TRUE, sovereign = TRUE)),
      8)
 ```
 
+## Coordinates
+
+Each territory carries two kinds of location, both in WGS84 decimal degrees: a representative point on the main landmass (`latitude`, `longitude`) and the capital city (`capital`, `capital_latitude`, `capital_longitude`). `island_coords()` returns them for a vector of names or codes, in input order.
+
+```{r}
+island_coords(c("Aruba", "Curacao", "Bonaire", "Sint Maarten"))
+```
+
+The two semantics differ for dispersed territories. For French Polynesia the landmass point sits near Tahiti while the capital is Papeete; for the United States the landmass point is in the continental interior, far from Washington.
+
+```{r}
+island_coords(c("PF", "US"))
+island_coords(c("PF", "US"), which = "capital")
+```
+
+## Distance and isolation
+
+`island_distance()` turns the coordinates into great-circle (haversine) distances. Given a single set it returns a symmetric matrix, which exposes the spread of the Dutch Caribbean, from the ABC islands off Venezuela to the SSS islands some 900 km to the northeast.
+
+```{r}
+round(island_distance(c("AW", "CW", "BQ-BO", "SX", "BQ-SA", "BQ-SE")))
+```
+
+Pass a second argument for distances from one or more origins to a set of destinations. The shorter side is recycled, so a single origin against many destinations gives the distance to each.
+
+```{r}
+island_distance("Aruba", c("Curacao", "Bonaire", "Sint Maarten"))
+```
+
+`which = "capital"` measures between capital cities instead of landmass points, and `unit` switches between kilometres, statute miles, and nautical miles.
+
+```{r}
+island_distance("AW", "CW", which = "capital", unit = "nmi")
+```
+
+Because both helpers keep input order and fill unresolved rows with `NA`, they slot directly into a pipeline: resolve a column of names, attach coordinates or distances, then rank by isolation or hand the points to a mapping package. A quick isolation measure is each island's nearest neighbour, the smallest off-diagonal distance in its row.
+
+```{r}
+abc <- island_distance(c("AW", "CW", "BQ-BO"))
+diag(abc) <- NA
+apply(abc, 1, min, na.rm = TRUE)  # km to nearest of the other two
+```
+
 ## Source and citation
 
 The bundled dataset is mirrored from the [University of Aruba island-research-reference-data](https://github.com/University-of-Aruba/island-research-reference-data) repository, licensed CC BY 4.0. Run `citation("islandcodes")` for the canonical citation.

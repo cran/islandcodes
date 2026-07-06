@@ -1,4 +1,4 @@
-## ---- include = FALSE---------------------------------------------------------
+## ----include = FALSE----------------------------------------------------------
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
 
 ## -----------------------------------------------------------------------------
@@ -34,4 +34,25 @@ nrow(small_islands(snij_only = TRUE))
 
 head(small_islands(criteria = c(small = TRUE, island = TRUE, sovereign = TRUE)),
      8)
+
+## -----------------------------------------------------------------------------
+island_coords(c("Aruba", "Curacao", "Bonaire", "Sint Maarten"))
+
+## -----------------------------------------------------------------------------
+island_coords(c("PF", "US"))
+island_coords(c("PF", "US"), which = "capital")
+
+## -----------------------------------------------------------------------------
+round(island_distance(c("AW", "CW", "BQ-BO", "SX", "BQ-SA", "BQ-SE")))
+
+## -----------------------------------------------------------------------------
+island_distance("Aruba", c("Curacao", "Bonaire", "Sint Maarten"))
+
+## -----------------------------------------------------------------------------
+island_distance("AW", "CW", which = "capital", unit = "nmi")
+
+## -----------------------------------------------------------------------------
+abc <- island_distance(c("AW", "CW", "BQ-BO"))
+diag(abc) <- NA
+apply(abc, 1, min, na.rm = TRUE)  # km to nearest of the other two
 
